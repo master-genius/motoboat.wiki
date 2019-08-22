@@ -6,4 +6,7 @@ motoboat是一个轻量级Web框架，但不绝对追求极简的设计。更多
 
 框架本身就提供了服务管理功能，通过daemon接口就可以实现，其核心都是使用cluster模块。而run接口则只是运行一个进程，所以如果你想使用第三方服务管理扩展也是可以的。
 
-框架本身并未做特别彻底的分离，后续可能会这样做，目前仅仅是分出了motoboat、middleware、middleware-min、router、bodyparser、helper几部分，motoboat会负责初始化并组装拼接这些组件。而请求上下文并没有完全独立出来，而是在motoboat中。
+框架本身并未做特别彻底的分离，后续可能会这样做，目前仅仅是分出了motoboat、middleware、middleware-min、router、bodyparser、helper、context几部分，motoboat会负责初始化并组装拼接这些组件。
+
+代码的编写并未使用class，并且能不使用复杂的语法就避免，this的操作也比较慎重，大巧若拙，大道至简。
+
