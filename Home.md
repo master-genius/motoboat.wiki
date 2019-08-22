@@ -1,1 +1,9 @@
-Welcome to the motoboat wiki!
+# motoboat
+
+motoboat是一个轻量级Web框架，但不绝对追求极简的设计。更多的是来自于实践总结，比如默认会解析Body数据，但你可以通过选项关闭它。可以通过配置选项限制Body最大字节数。
+
+框架本身是有一些部分是通过配置来耦合的，比如motoboat.js初始化实例以后，一些方法会依赖于实例中config和limit属性的值进行一些操作，比如是否开启守护进程，是否限制了最大连接数，这个整体是一个闭包。
+
+框架本身就提供了服务管理功能，通过daemon接口就可以实现，其核心都是使用cluster模块。而run接口则只是运行一个进程，所以如果你想使用第三方服务管理扩展也是可以的。
+
+框架本身并未做特别彻底的分离，后续可能会这样做，目前仅仅是分出了motoboat、middleware、middleware-min、router、bodyparser、helper几部分，motoboat会负责初始化并组装拼接这些组件。而请求上下文并没有完全独立出来，而是在motoboat中。
