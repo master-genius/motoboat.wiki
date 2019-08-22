@@ -9,4 +9,3 @@ motoboat是一个轻量级Web框架，但不绝对追求极简的设计。更多
 框架本身并未做特别彻底的分离，后续可能会这样做，目前仅仅是分出了motoboat、middleware、middleware-min、router、bodyparser、helper、context几部分，motoboat会负责初始化并组装拼接这些组件。
 
 代码的编写并未使用class，并且能不使用复杂的语法就避免，this的操作也比较慎重，大巧若拙，大道至简。
-
